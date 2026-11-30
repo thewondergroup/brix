@@ -12,19 +12,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0B0A08">
-<meta name="description" content="What's on at BRIX: live music every Sunday plus parties, launches and DJ nights in Bankside, London Bridge.">
-<link rel="canonical" href="https://brixldn.com/events">
-<meta property="og:title" content="Events | BRIX London Bridge">
-<meta property="og:description" content="What's on at BRIX: live music every Sunday plus parties, launches and DJ nights in Bankside, London Bridge.">
+<meta name="description" content="What's on at BRIX — live music every Sunday plus parties, launches and DJ nights in Bankside, London Bridge.">
+<link rel="canonical" href="https://www.brixldn.com/events">
+<meta property="og:title" content="Events — BRIX London Bridge">
+<meta property="og:description" content="What's on at BRIX — live music every Sunday plus parties, launches and DJ nights in Bankside, London Bridge.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://brixldn.com/events">
+<meta property="og:url" content="https://www.brixldn.com/events">
 <meta property="og:site_name" content="BRIX London Bridge">
-<meta property="og:image" content="https://brixldn.com/og.jpg">
+<meta property="og:image" content="https://www.brixldn.com/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>[hidden]{display:none!important}html{color-scheme:dark}</style>
-<title>Events | BRIX London Bridge</title>
+<title>Events — BRIX London Bridge</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800;900&family=Barlow:wght@300;400;500;600&family=Space+Mono:wght@400;700&family=Julius+Sans+One&display=swap">
@@ -638,18 +638,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </section>
 
   <section class="wrap">
-    <div class="feature" style="margin-bottom:clamp(2rem,4vw,3.4rem)">
-      <div class="feature__grid">
-        <div class="feature__body">
-          <span class="eyebrow" data-reveal>Weekly</span>
-          <h2 data-reveal style="--d:40ms;margin-top:1rem">Live music<br>every Sunday</h2>
-          <p data-reveal style="--d:80ms">Our Sunday sessions run alongside the “Best in SE1” roast — live sets from 2pm, no ticket, just book a table and stay for the music.</p>
-          <a class="btn" href="https://www.opentable.co.uk/r/brix-london" target="_blank" rel="noopener" data-reveal style="--d:120ms">Book Sunday <span class="arw">→</span></a>
-        </div>
-        <div class="slot band has-media" data-reveal style="--d:100ms"><img class="fill" decoding="async" src="img/ev-live.webp" alt="A live set to a packed room at BRIX" loading="lazy"></div>
-      </div>
-    </div>
-
     <div class="section-head">
       <h2 data-reveal>Coming up</h2>
       <span class="mono" data-reveal>Upcoming dates at BRIX — book direct</span>
@@ -662,6 +650,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="ev-empty" id="eventsEmpty" hidden>
       <p class="mono mono-accent" style="margin-bottom:.6rem">New dates landing soon</p>
       <p style="color:var(--ash);margin:0">Live music runs every Sunday from 2pm. For the next parties and launches, follow <a href="https://instagram.com/brix_ldn" target="_blank" rel="noopener" style="border-bottom:1px solid currentColor;color:var(--bone)">@brix_ldn</a> or join <a href="/membership" style="border-bottom:1px solid currentColor;color:var(--bone)">the BRIX list</a>.</p>
+    </div>
+
+    <div class="feature" style="margin-top:clamp(2.5rem,5vw,4rem)">
+      <div class="feature__grid">
+        <div class="feature__body">
+          <span class="eyebrow" data-reveal>Weekly</span>
+          <h2 data-reveal style="--d:40ms;margin-top:1rem">Live music<br>every Sunday</h2>
+          <p data-reveal style="--d:80ms">Our Sunday sessions run alongside the “Best in SE1” roast — live sets from 2pm, no ticket, just book a table and stay for the music.</p>
+          <a class="btn" href="https://www.opentable.co.uk/r/brix-london" target="_blank" rel="noopener" data-reveal style="--d:120ms">Book Sunday <span class="arw">→</span></a>
+        </div>
+        <div class="slot band has-media" data-reveal style="--d:100ms"><img class="fill" decoding="async" src="img/ev-live.webp" alt="A live set to a packed room at BRIX" loading="lazy"></div>
+      </div>
     </div>
 
     <div class="section-head" style="margin-top:clamp(2.5rem,5vw,4rem)">
@@ -778,22 +778,40 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     list.setAttribute("data-loaded","1");
     var empty=document.getElementById("eventsEmpty");
     function none(){ list.hidden=true; if(empty) empty.hidden=false; }
-    var url=window.BRIX_FORM_ENDPOINT; if(!url){ none(); return; }
+    var url=window.BRIX_FORM_ENDPOINT;
     var esc=function(t){ return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); };
     var D=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
     function when(e){ var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(e.date||""); if(!m) return esc(e.date||""); var d=new Date(+m[1],+m[2]-1,+m[3]); return D[d.getDay()]+" "+d.getDate()+" "+M[d.getMonth()]+(e.time?" · "+esc(e.time):""); }
-    fetch(url+(url.indexOf("?")>-1?"&":"?")+"action=events").then(function(r){return r.json();}).then(function(data){
-      var ev=(data&&data.events)||[]; if(!ev.length){ none(); return; }
+    // Ticketed nights added by hand (not through the team form). They drop off the day after their date.
+    var FIXED=[{
+      title:"Supa Dupa Fly: New Year's Eve", date:"2026-12-31", time:"9pm – 4am", label:"New Year's Eve",
+      description:"London's hottest hip hop & R&B New Year's Eve party takes over BRIX London Bridge, a stone's throw from the river and the fireworks. 90s to now R&B, hip hop and bashment with G-Starr, Miss Gower and Fearney, hosted by Roxxx. Tickets from £19, tables for groups of 10+.",
+      image:"img/ev-supa-dupa-fly-nye.webp", link:"https://www.supadupaflylove.com/products/supa-dupa-fly-new-years-eve", cta:"Buy tickets"
+    }];
+    var t0=new Date(); var today=t0.getFullYear()+"-"+("0"+(t0.getMonth()+1)).slice(-2)+"-"+("0"+t0.getDate()).slice(-2);
+    FIXED=FIXED.filter(function(e){ return e.date>=today; });
+    var norm=function(t){ return String(t||"").toLowerCase().replace(/[^a-z0-9]/g,""); };
+    function render(sheet){
+      var fixedKeys=FIXED.map(function(e){ return norm(e.title).slice(0,12); });
+      var ev=FIXED.concat((sheet||[]).filter(function(e){ return fixedKeys.indexOf(norm(e.title).slice(0,12))===-1; }));
+      ev.sort(function(a,b){ return (a.date||"")<(b.date||"")?-1:1; });
+      if(!ev.length){ none(); return; }
+      list.hidden=false; if(empty) empty.hidden=true;
       list.innerHTML=ev.map(function(e){
         var link=/^https?:\/\//i.test(e.link||"")?e.link:"";
-        var img=/^https?:\/\//i.test(e.image||"")?e.image:"img/ev-dj-brix.webp";
+        var cta=e.cta||(/opentable\./i.test(link)?"Book a table":"Book now");
+        var img=/^(https?:\/\/|img\/)/i.test(e.image||"")?e.image:"img/ev-dj-brix.webp";
         return '<article class="ev-card"><span class="ev-img"><img src="'+esc(img)+'" alt="'+esc(e.title)+'" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'img/ev-dj-brix.webp\'"></span><span class="ev-body">'+
           '<span class="ev-when">'+when(e)+'</span>'+(e.label?'<span class="ev-tag">'+esc(e.label)+'</span>':'')+
           '<h3 class="ev-title">'+esc(e.title)+'</h3>'+(e.description?'<p class="ev-desc">'+esc(e.description)+'</p>':'')+
-          (link?'<span class="ev-cta"><a class="btn" href="'+esc(link)+'" target="_blank" rel="noopener">Book now <span class="arw">→</span></a></span>':'')+
+          (link?'<span class="ev-cta"><a class="btn" href="'+esc(link)+'" target="_blank" rel="noopener">'+esc(cta)+' <span class="arw">→</span></a></span>':'')+
           '</span></article>';
       }).join("");
-    }).catch(none);
+    }
+    if(!url){ render([]); return; }
+    fetch(url+(url.indexOf("?")>-1?"&":"?")+"action=events").then(function(r){return r.json();}).then(function(data){
+      render((data&&data.events)||[]);
+    }).catch(function(){ render([]); });
   }
   loadEvents();
   // hire form: show the chosen date the UK way (browsers otherwise follow the device's region), open the calendar on tap, no past dates
@@ -808,6 +826,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   window.dataLayer=window.dataLayer||[];
   document.addEventListener("click", function(e){ var a=e.target.closest("a[href]"); if(!a) return; var h=a.getAttribute("href")||"";
     if(/opentable\./i.test(h)) window.dataLayer.push({event:"book_table_click", link_text:(a.textContent||"").trim(), page_path:location.pathname});
+    else if(/supadupaflylove\./i.test(h)) window.dataLayer.push({event:"ticket_click", link_text:(a.textContent||"").trim(), page_path:location.pathname});
     else if(/^tel:/i.test(h)) window.dataLayer.push({event:"phone_click", page_path:location.pathname});
     else if(/^mailto:/i.test(h)) window.dataLayer.push({event:"email_click", page_path:location.pathname}); });
   function sendForm(kind, form){ try{ window.dataLayer.push({event:"form_submit", form_name:kind, page_path:location.pathname}); }catch(e){} try{ var url=window.BRIX_FORM_ENDPOINT; if(!url) return; var fd=new FormData(form); fd.append("form",kind); fd.append("page",location.pathname); fetch(url,{method:"POST",mode:"no-cors",body:new URLSearchParams(fd)}).catch(function(){}); }catch(e){} }
