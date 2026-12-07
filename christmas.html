@@ -570,6 +570,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   @media(max-width:760px){.gallery--3{grid-template-columns:repeat(2,1fr)}}
 </style>
 <style>.nav-links a.nav-xmas,.mobile-menu a.mm-xmas{color:var(--accent)}.nav-links a.nav-xmas::after{background:var(--accent)}.nav-links a,.nav-cta .btn{white-space:nowrap}@media(min-width:1081px) and (max-width:1300px){.nav-links{gap:.85rem}.nav-links a{font-size:.66rem;letter-spacing:.09em}.nav-cta .btn{padding-left:1em;padding-right:1em}}#page-christmas .phero__scrim{background:linear-gradient(90deg,rgba(11,10,8,.9) 0%,rgba(11,10,8,.7) 45%,rgba(11,10,8,.35) 100%)}@media(max-width:760px){#page-christmas .phero__scrim{background:rgba(11,10,8,.72)}}</style>
+<style>
+.xreels{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.7rem,1.4vw,1.1rem)}
+.xreel{position:relative;margin:0;aspect-ratio:9/16;overflow:hidden;background:var(--concrete);border:1px solid var(--line)}
+.xreel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.xreel figcaption{position:absolute;left:.8rem;top:.8rem;pointer-events:none;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--bone);text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.xreel__snd{position:absolute;right:.7rem;bottom:.6rem;font-family:var(--font-mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--bone);background:rgba(11,10,8,.6);border:1px solid var(--line-strong);padding:.45em .7em;cursor:pointer}
+.xreel__snd[aria-pressed="true"]{color:var(--void);background:var(--accent);border-color:var(--accent)}
+@media(min-width:901px){.xreel-split{grid-template-columns:1fr 1.15fr;align-items:center}}
+</style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -651,7 +660,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="wrap">
     <div class="split narrow-first">
       <div class="slot tall has-media" data-reveal>
-        <img class="fill" decoding="async" src="img/hire-hero.webp" alt="The BRIX Lounge with star lanterns, ready for Christmas" loading="lazy">
+        <img class="fill" decoding="async" src="img/xmas-pumpkin.webp" alt="Charred Delica pumpkin with chestnut cream, pickled cranberries and hazelnut crumb, from the BRIX Christmas menu" loading="lazy" style="object-position:50% 60%">
       </div>
       <div class="stack-sm">
         <span class="eyebrow" data-reveal>Open on Christmas Day</span>
@@ -659,6 +668,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="measure" data-reveal style="--d:80ms">Our Christmas group menu brings the festive classics to the fire: smoked turkey ballotine with cranberry jus, oak-roasted hake with burnt clementine butter, and a sticky ginger treacle pudding to finish. Sides come to the middle of the table to share.</p>
         <p class="measure" data-reveal style="--d:120ms">Whether it’s Christmas Day with the family, a festive lunch with friends or the office party, pull up a long table and let us take care of the rest. Plant-based options run through every course.</p>
         <div class="badge" data-reveal style="--d:160ms;margin-top:.5rem"><b>£65</b> · Per person, three courses</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHRISTMAS: from the kitchen (vertical films) -->
+  <section class="wrap">
+    <div class="split xreel-split">
+      <div class="stack-sm">
+        <span class="eyebrow" data-reveal>From our kitchen</span>
+        <h2 class="display" data-reveal style="font-size:var(--fs-h2)">Christmas,<br>cooked over fire</h2>
+        <p class="measure" data-reveal style="--d:80ms">Smoked turkey, oak-roasted hake, charred pumpkin and a sticky treacle pudding drowned in toffee sauce. Our chefs have taken the Christmas classics back to the fire, and plated them up for the whole table.</p>
+        <div data-reveal style="display:flex;gap:.9rem;flex-wrap:wrap;margin-top:.6rem;--d:120ms">
+          <a class="btn" href="https://www.opentable.co.uk/r/brix-london" target="_blank" rel="noopener">Book Christmas <span class="arw">→</span></a>
+        </div>
+      </div>
+      <div class="xreels" data-reveal style="--d:100ms">
+        <figure class="xreel">
+          <video muted loop playsinline autoplay preload="metadata" poster="img/xmas-kitchen-poster.webp"><source src="vid/xmas-kitchen.mp4" type="video/mp4"></video>
+          <button class="xreel__snd" type="button" aria-label="Turn sound on">Sound off</button>
+          <figcaption class="mono">In the kitchen</figcaption>
+        </figure>
+        <figure class="xreel">
+          <video muted loop playsinline autoplay preload="metadata" poster="img/xmas-table-poster.webp"><source src="vid/xmas-table.mp4" type="video/mp4"></video>
+          <button class="xreel__snd" type="button" aria-label="Turn sound on">Sound off</button>
+          <figcaption class="mono">On the table</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -880,6 +915,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   on("hireForm", function(e){ e.preventDefault(); var n=document.getElementById("h-name"), m=document.getElementById("h-email"); if(!n.value){n.focus();return;} if(!m.value||m.value.indexOf("@")===-1){m.focus();return;} sendForm("hire",document.getElementById("hireForm")); var ok=document.createElement("div"); ok.className="form-ok"; ok.innerHTML="<b>Enquiry received</b>Thanks "+n.value.split(" ")[0].replace(/[<>]/g,"")+" \u2014 the events team will be in touch within 24 hours."; document.getElementById("hireForm").replaceWith(ok); });
   on("joinForm", function(e){ e.preventDefault(); var fn=document.getElementById("m-first"), em=document.getElementById("m-email"); if(!fn.value){fn.focus();return;} if(!em.value||em.value.indexOf("@")===-1){em.focus();return;} sendForm("member",document.getElementById("joinForm")); var ok=document.createElement("div"); ok.className="form-ok"; ok.innerHTML="<b>You're in \u2014 welcome to the club</b>Thanks "+fn.value.split(" ")[0].replace(/[<>]/g,"")+". You'll get your member perks and the first of our weekly offers by email."; document.getElementById("joinForm").replaceWith(ok); });
 })();
+</script>
+<script>
+document.querySelectorAll('.xreel').forEach(function(f){
+  var v=f.querySelector('video'), b=f.querySelector('.xreel__snd'); if(!v||!b) return;
+  b.addEventListener('click',function(){
+    var on=v.muted;
+    document.querySelectorAll('.xreel video').forEach(function(o){ o.muted=true; });
+    document.querySelectorAll('.xreel__snd').forEach(function(o){ o.textContent='Sound off'; o.setAttribute('aria-pressed','false'); o.setAttribute('aria-label','Turn sound on'); });
+    if(on){ v.muted=false; v.play().catch(function(){}); b.textContent='Sound on'; b.setAttribute('aria-pressed','true'); b.setAttribute('aria-label','Turn sound off'); }
+  });
+});
 </script>
 </body>
 </html>
