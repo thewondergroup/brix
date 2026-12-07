@@ -573,7 +573,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <style>
 .xreels{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.7rem,1.4vw,1.1rem)}
 .xreel{position:relative;margin:0;aspect-ratio:9/16;overflow:hidden;background:var(--concrete);border:1px solid var(--line)}
-.xreel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.xreel video,.xreel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.xsnd{position:relative}.xsnd .xreel__snd{z-index:3}
+.xgal{display:grid;grid-template-columns:2fr 1fr;gap:clamp(.7rem,1.4vw,1.1rem)}
+.xgal__item{position:relative;display:block;overflow:hidden;aspect-ratio:3/2;border:1px solid var(--line);background:var(--concrete)}
+.xgal__item:not(.xgal__item--wide){aspect-ratio:auto}
+.xgal__item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){.xgal{grid-template-columns:1fr}.xgal__item:not(.xgal__item--wide){aspect-ratio:4/5}}
 .xreel figcaption{position:absolute;left:.8rem;top:.8rem;pointer-events:none;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--bone);text-shadow:0 1px 8px rgba(0,0,0,.7)}
 .xreel__snd{position:absolute;right:.7rem;bottom:.6rem;font-family:var(--font-mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--bone);background:rgba(11,10,8,.6);border:1px solid var(--line-strong);padding:.45em .7em;cursor:pointer}
 .xreel__snd[aria-pressed="true"]{color:var(--void);background:var(--accent);border-color:var(--accent)}
@@ -639,7 +645,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <article class="page" id="page-christmas">
   <section class="phero phero--media">
     <div class="phero__bg" aria-hidden="true">
-      <img class="fill" src="img/events-gold.webp" alt="" decoding="async">
+      <img class="fill" src="img/xmas-spread-1.webp" alt="" decoding="async" style="object-position:50% 50%">
       <span class="phero__scrim"></span>
     </div>
     <div class="phero__inner">
@@ -659,8 +665,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- CHRISTMAS: story -->
   <section class="wrap">
     <div class="split narrow-first">
-      <div class="slot tall has-media" data-reveal>
-        <img class="fill" decoding="async" src="img/xmas-pumpkin.webp" alt="Charred Delica pumpkin with chestnut cream, pickled cranberries and hazelnut crumb, from the BRIX Christmas menu" loading="lazy" style="object-position:50% 60%">
+      <div class="slot tall has-media xsnd" data-reveal>
+        <video class="fill" muted loop playsinline autoplay preload="metadata" poster="img/xmas-kitchen-poster.webp" aria-label="BRIX chefs cooking the Christmas menu"><source src="vid/xmas-kitchen.mp4" type="video/mp4"></video>
+        <button class="xreel__snd" type="button" aria-label="Turn sound on">Sound off</button>
       </div>
       <div class="stack-sm">
         <span class="eyebrow" data-reveal>Open on Christmas Day</span>
@@ -685,9 +692,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <div class="xreels" data-reveal style="--d:100ms">
         <figure class="xreel">
-          <video muted loop playsinline autoplay preload="metadata" poster="img/xmas-kitchen-poster.webp"><source src="vid/xmas-kitchen.mp4" type="video/mp4"></video>
-          <button class="xreel__snd" type="button" aria-label="Turn sound on">Sound off</button>
-          <figcaption class="mono">In the kitchen</figcaption>
+          <img src="img/xmas-wine.webp" alt="Red wine, beers and Christmas plates on a BRIX table" loading="lazy" decoding="async">
+          <figcaption class="mono">Raise a glass</figcaption>
         </figure>
         <figure class="xreel">
           <video muted loop playsinline autoplay preload="metadata" poster="img/xmas-table-poster.webp"><source src="vid/xmas-table.mp4" type="video/mp4"></video>
@@ -695,6 +701,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <figcaption class="mono">On the table</figcaption>
         </figure>
       </div>
+    </div>
+  </section>
+
+  <!-- CHRISTMAS: the spread -->
+  <section class="wrap">
+    <div class="xgal" data-reveal>
+      <span class="xgal__item xgal__item--wide"><img src="img/xmas-spread-2.webp" alt="The BRIX Christmas spread: turkey ballotine, oak-roasted hake, Wellington, Scotch eggs, trout and treacle pudding" loading="lazy" decoding="async"></span>
+      <span class="xgal__item"><img src="img/xmas-pumpkin.webp" alt="Charred Delica pumpkin with chestnut cream, pickled cranberries and hazelnut crumb" loading="lazy" decoding="async" style="object-position:50% 60%"></span>
     </div>
   </section>
 
@@ -917,11 +931,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 })();
 </script>
 <script>
-document.querySelectorAll('.xreel').forEach(function(f){
+document.querySelectorAll('.xreel,.xsnd').forEach(function(f){
   var v=f.querySelector('video'), b=f.querySelector('.xreel__snd'); if(!v||!b) return;
   b.addEventListener('click',function(){
     var on=v.muted;
-    document.querySelectorAll('.xreel video').forEach(function(o){ o.muted=true; });
+    document.querySelectorAll('.xreel video,.xsnd video').forEach(function(o){ o.muted=true; });
     document.querySelectorAll('.xreel__snd').forEach(function(o){ o.textContent='Sound off'; o.setAttribute('aria-pressed','false'); o.setAttribute('aria-label','Turn sound on'); });
     if(on){ v.muted=false; v.play().catch(function(){}); b.textContent='Sound on'; b.setAttribute('aria-pressed','true'); b.setAttribute('aria-label','Turn sound off'); }
   });
